@@ -1,0 +1,2060 @@
+/* ==========================================================================
+   GAUGE INGENIERÍA — Sistema Editorial Brutalista-Suizo "CALIBRE"
+   Sin tarjetas genéricas · Sin esquinas redondeadas SaaS · Precisión milimétrica
+   ========================================================================== */
+
+:root {
+    /* Materiales arquitectónicos: papel calizo, hormigón crudo, tinta carbón */
+    --paper: #EFECE6;
+    --paper-bright: #F7F5F0;
+    --paper-deep: #E4E0D7;
+    --ink: #0E0E0D;
+    --ink-soft: #262624;
+    --ink-muted: #5C5A54;
+    --ink-faint: #8A877E;
+
+    /* Líneas estructurales 1px */
+    --rule: #1A1A18;
+    --rule-subtle: rgba(14, 14, 13, 0.16);
+    --rule-dark: rgba(239, 236, 230, 0.18);
+
+    /* Dos tintas técnicas puras: Bermellón Topográfico (Civil) + Cianotipo (Software) */
+    --vermilion: #D9381E;
+    --vermilion-dark: #B32A14;
+    --blueprint: #0F3D91;
+    --blueprint-light: #4D82E6;
+
+    /* Tipografía de contraste editorial */
+    --font-display: 'Space Grotesk', 'Helvetica Neue', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+    --font-serif: 'Newsreader', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+    --font-mono: 'IBM Plex Mono', 'SFMono-Regular', ui-monospace, Menlo, Consolas, monospace;
+
+    /* Dimensiones */
+    --topbar-h: 56px;
+    --gauge-rail-w: 44px;
+    --ease-mech: cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+    background-color: var(--paper);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+    margin: 0;
+    font-family: var(--font-display);
+    background-color: var(--paper);
+    color: var(--ink);
+    line-height: 1.5;
+    overflow-x: hidden;
+    padding-right: var(--gauge-rail-w);
+}
+
+/* Textura táctil sutil de papel arquitectónico */
+body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 999;
+    opacity: 0.032;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input,
+textarea {
+    font-family: inherit;
+    font-size: inherit;
+    color: inherit;
+}
+
+:focus-visible {
+    outline: 2px solid var(--vermilion);
+    outline-offset: 2px;
+}
+
+.mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+}
+
+.serif-italic {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+}
+
+/* ==========================================================================
+   CALIBRADOR VERNIER LATERAL (FIRMA VISUAL DE GAUGE)
+   ========================================================================== */
+.gauge-rail {
+    position: fixed;
+    top: var(--topbar-h);
+    right: 0;
+    bottom: 0;
+    width: var(--gauge-rail-w);
+    background-color: var(--paper-bright);
+    border-left: 1px solid var(--rule);
+    z-index: 90;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 0;
+    user-select: none;
+}
+
+.gauge-rail-ticks {
+    position: relative;
+    flex: 1;
+    width: 100%;
+    margin: 12px 0;
+    background-image:
+        repeating-linear-gradient(to bottom,
+            var(--rule) 0px,
+            var(--rule) 1px,
+            transparent 1px,
+            transparent 10px),
+        repeating-linear-gradient(to bottom,
+            var(--rule) 0px,
+            var(--rule) 1px,
+            transparent 1px,
+            transparent 50px);
+    background-size: 8px 100%, 18px 100%;
+    background-position: right top, right top;
+    background-repeat: no-repeat;
+}
+
+.gauge-needle {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0%;
+    height: 2px;
+    background-color: var(--vermilion);
+    transition: top 90ms linear;
+}
+
+.gauge-needle::before {
+    content: '';
+    position: absolute;
+    left: 3px;
+    top: -4px;
+    width: 0;
+    height: 0;
+    border-top: 5px solid transparent;
+    border-bottom: 5px solid transparent;
+    border-left: 6px solid var(--vermilion);
+}
+
+.gauge-readout {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    color: var(--ink-muted);
+    white-space: nowrap;
+}
+
+.gauge-section-code {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 600;
+    color: var(--vermilion);
+}
+
+/* ==========================================================================
+   MASTHEAD ARQUITECTÓNICO (SIN NAVBAR GENÉRICA)
+   ========================================================================== */
+.masthead {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    height: var(--topbar-h);
+    margin-right: calc(var(--gauge-rail-w) * -1);
+    padding-right: var(--gauge-rail-w);
+    background-color: var(--paper-bright);
+    border-bottom: 1px solid var(--rule);
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: stretch;
+}
+
+.masthead-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 24px;
+    border-right: 1px solid var(--rule);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-size: 0.92rem;
+}
+
+.masthead-mark {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+}
+
+.masthead-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 24px;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    color: var(--ink-muted);
+    text-transform: uppercase;
+}
+
+.masthead-nav {
+    display: flex;
+    align-items: stretch;
+    border-left: 1px solid var(--rule);
+}
+
+.masthead-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0 18px;
+    font-family: var(--font-mono);
+    font-size: 0.73rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    border-right: 1px solid var(--rule-subtle);
+    position: relative;
+    overflow: hidden;
+    transition: color 200ms var(--ease-mech), background-color 200ms var(--ease-mech);
+}
+
+.masthead-link:last-child {
+    border-right: none;
+}
+
+.masthead-link span.num {
+    color: var(--ink-faint);
+}
+
+.masthead-link:hover,
+.masthead-link.is-active {
+    background-color: var(--ink);
+    color: var(--paper-bright);
+}
+
+.masthead-link:hover span.num,
+.masthead-link.is-active span.num {
+    color: var(--vermilion);
+}
+
+.masthead-cta {
+    background-color: var(--vermilion);
+    color: #FFFFFF;
+    font-weight: 600;
+}
+
+.masthead-cta:hover {
+    background-color: var(--ink);
+    color: #FFFFFF;
+}
+
+.mobile-menu-btn {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 0 18px;
+    background: transparent;
+    border: none;
+    border-left: 1px solid var(--rule);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+}
+
+.mobile-menu-panel {
+    display: none;
+    position: fixed;
+    top: var(--topbar-h);
+    left: 0;
+    right: 0;
+    background-color: var(--ink);
+    color: var(--paper-bright);
+    z-index: 98;
+    border-bottom: 1px solid var(--rule);
+}
+
+.mobile-menu-panel.is-open {
+    display: block;
+}
+
+.mobile-menu-panel a {
+    display: flex;
+    justify-content: space-between;
+    padding: 18px 24px;
+    border-bottom: 1px solid var(--rule-dark);
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+/* Botón mecánico con efecto persiana (shutter) */
+.shutter-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 24px;
+    border: 1px solid var(--rule);
+    background-color: transparent;
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    cursor: pointer;
+    overflow: hidden;
+    z-index: 1;
+    transition: color 240ms var(--ease-mech), border-color 240ms var(--ease-mech);
+}
+
+.shutter-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-color: var(--ink);
+    transform: translateY(101%);
+    transition: transform 280ms var(--ease-mech);
+    z-index: -1;
+}
+
+.shutter-btn:hover {
+    color: var(--paper-bright);
+}
+
+.shutter-btn:hover::before {
+    transform: translateY(0);
+}
+
+.shutter-btn--solid {
+    background-color: var(--ink);
+    color: var(--paper-bright);
+}
+
+.shutter-btn--solid::before {
+    background-color: var(--vermilion);
+}
+
+.shutter-btn--solid:hover {
+    border-color: var(--vermilion);
+}
+
+.shutter-btn--on-dark {
+    border-color: var(--rule-dark);
+    color: var(--paper-bright);
+}
+
+.shutter-btn--on-dark::before {
+    background-color: var(--paper-bright);
+}
+
+.shutter-btn--on-dark:hover {
+    color: var(--ink);
+    border-color: var(--paper-bright);
+}
+
+/* ==========================================================================
+   HERO MONUMENTAL + VISOR DIVIDIDO CINÉTICO (CIVIL / SOFTWARE)
+   ========================================================================== */
+.hero {
+    border-bottom: 1px solid var(--rule);
+}
+
+.hero-top {
+    padding: clamp(28px, 4.5vw, 56px) clamp(20px, 3.5vw, 48px) clamp(24px, 3.5vw, 44px);
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 0.85fr);
+    gap: 32px;
+    align-items: end;
+}
+
+.hero-kicker {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin-bottom: 18px;
+}
+
+.hero-kicker strong {
+    color: var(--vermilion);
+    font-weight: 600;
+}
+
+.hero-headline {
+    margin: 0;
+    font-size: clamp(2.8rem, 7.2vw, 6.4rem);
+    font-weight: 700;
+    line-height: 0.94;
+    letter-spacing: -0.045em;
+    text-transform: uppercase;
+    color: var(--ink);
+}
+
+.hero-headline .amp {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    text-transform: lowercase;
+    color: var(--vermilion);
+    padding: 0 0.06em;
+}
+
+.hero-editorial-note {
+    border-left: 1px solid var(--rule);
+    padding-left: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.hero-editorial-note p {
+    margin: 0;
+    font-size: 0.98rem;
+    line-height: 1.62;
+    color: var(--ink-soft);
+}
+
+.hero-cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* Visor Dividido Cinético: 2 campos que se expanden al interactuar */
+.split-aperture {
+    display: flex;
+    width: 100%;
+    height: clamp(320px, 44vh, 470px);
+    border-top: 1px solid var(--rule);
+    background-color: var(--ink);
+    overflow: hidden;
+}
+
+.aperture-pane {
+    position: relative;
+    flex: 1 1 50%;
+    overflow: hidden;
+    cursor: pointer;
+    transition: flex-grow 560ms var(--ease-mech);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: clamp(18px, 2.5vw, 32px);
+    color: #FFFFFF;
+}
+
+.aperture-pane+.aperture-pane {
+    border-left: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.split-aperture:hover .aperture-pane {
+    flex-grow: 0.65;
+}
+
+.split-aperture .aperture-pane:hover {
+    flex-grow: 1.55;
+}
+
+.aperture-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: saturate(0.86) contrast(1.04);
+    transform: scale(1.03);
+    transition: transform 650ms var(--ease-mech), filter 400ms var(--ease-mech);
+    z-index: 0;
+}
+
+.aperture-pane:hover .aperture-img {
+    transform: scale(1);
+    filter: saturate(1.02) contrast(1.06);
+}
+
+.aperture-scrim {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(180deg,
+            rgba(14, 14, 13, 0.52) 0%,
+            rgba(14, 14, 13, 0.14) 45%,
+            rgba(14, 14, 13, 0.84) 100%);
+}
+
+.aperture-top,
+.aperture-bottom {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+}
+
+.aperture-top {
+    align-items: center;
+}
+
+.aperture-index {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 5px 10px;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    background: rgba(14, 14, 13, 0.45);
+    backdrop-filter: blur(4px);
+}
+
+.aperture-pane--civil .aperture-index {
+    border-color: var(--vermilion);
+    background: rgba(217, 56, 30, 0.88);
+}
+
+.aperture-pane--software .aperture-index {
+    border-color: var(--blueprint-light);
+    background: rgba(15, 61, 145, 0.88);
+}
+
+.aperture-spec {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    color: rgba(255, 255, 255, 0.82);
+}
+
+.aperture-title {
+    margin: 0;
+    font-size: clamp(1.35rem, 2.5vw, 2.1rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.08;
+}
+
+.aperture-desc {
+    margin: 6px 0 0;
+    font-size: 0.86rem;
+    color: rgba(255, 255, 255, 0.82);
+    max-width: 44ch;
+}
+
+.aperture-action {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    padding-bottom: 3px;
+    border-bottom: 1px solid #FFFFFF;
+}
+
+/* Franja de datos institucionales (ledger horizontal 1px) */
+.datum-strip {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border-top: 1px solid var(--rule);
+    background-color: var(--paper-bright);
+}
+
+.datum-cell {
+    padding: 18px clamp(18px, 2.5vw, 32px);
+    border-right: 1px solid var(--rule);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.datum-cell:last-child {
+    border-right: none;
+}
+
+.datum-key {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    color: var(--ink-muted);
+}
+
+.datum-val {
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+/* ==========================================================================
+   SECCIÓN 02 — ARCHIVO DE PROYECTOS (MONOGRAFÍA ASIMÉTRICA + REGISTRO)
+   ========================================================================== */
+.section-band {
+    border-bottom: 1px solid var(--rule);
+}
+
+.band-header {
+    padding: clamp(44px, 6vw, 80px) clamp(20px, 3.5vw, 48px) clamp(28px, 3.5vw, 42px);
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    gap: 28px;
+    align-items: end;
+}
+
+.band-index {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--vermilion);
+    margin-bottom: 12px;
+}
+
+.band-title {
+    margin: 0;
+    font-size: clamp(2rem, 4.4vw, 3.6rem);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    text-transform: uppercase;
+}
+
+.band-title .serif-italic {
+    text-transform: none;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+}
+
+.band-intro {
+    margin: 0;
+    font-size: 0.97rem;
+    line-height: 1.6;
+    color: var(--ink-soft);
+    max-width: 48ch;
+}
+
+/* Barra de mando mecánica del portafolio */
+.portfolio-controlbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    justify-content: space-between;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    background-color: var(--paper-bright);
+}
+
+.filter-strip {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.mech-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 15px 24px;
+    background: transparent;
+    border: none;
+    border-right: 1px solid var(--rule);
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+    color: var(--ink-muted);
+    transition: background-color 180ms var(--ease-mech), color 180ms var(--ease-mech);
+}
+
+.mech-tab:hover {
+    color: var(--ink);
+    background-color: var(--paper-deep);
+}
+
+.mech-tab.is-active {
+    background-color: var(--ink);
+    color: var(--paper-bright);
+}
+
+.mech-tab[data-filter="software"].is-active {
+    background-color: var(--blueprint);
+}
+
+.mech-tab[data-filter="construccion"].is-active {
+    background-color: var(--vermilion);
+}
+
+.mech-count {
+    opacity: 0.72;
+}
+
+.view-switcher {
+    display: flex;
+    align-items: stretch;
+    border-left: 1px solid var(--rule);
+}
+
+.view-btn {
+    padding: 15px 18px;
+    background: transparent;
+    border: none;
+    border-right: 1px solid var(--rule-subtle);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    cursor: pointer;
+    transition: background-color 160ms, color 160ms;
+}
+
+.view-btn:last-child {
+    border-right: none;
+}
+
+.view-btn.is-active {
+    background-color: var(--paper-deep);
+    color: var(--ink);
+    font-weight: 600;
+}
+
+/* VISTA A: Monografía Asimétrica (Planchas Editoriales) */
+.monograph-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.plate-row {
+    display: grid;
+    grid-template-columns: 72px minmax(0, 1.15fr) minmax(0, 0.85fr);
+    border-bottom: 1px solid var(--rule);
+    background-color: var(--paper);
+    transition: background-color 220ms var(--ease-mech);
+    cursor: pointer;
+}
+
+.plate-row:last-child {
+    border-bottom: none;
+}
+
+.plate-row:hover {
+    background-color: var(--paper-bright);
+}
+
+/* Alternancia asimétrica en filas pares para romper monotonía */
+.plate-row--reverse {
+    grid-template-columns: 72px minmax(0, 0.85fr) minmax(0, 1.15fr);
+}
+
+.plate-row--reverse .plate-media {
+    order: 3;
+    border-left: 1px solid var(--rule);
+    border-right: none;
+}
+
+.plate-row--reverse .plate-content {
+    order: 2;
+}
+
+.plate-rail {
+    border-right: 1px solid var(--rule);
+    padding: 22px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--ink-muted);
+}
+
+.plate-number {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--ink);
+}
+
+.plate-vertical-tag {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-size: 0.68rem;
+    font-weight: 600;
+}
+
+.plate-vertical-tag--software {
+    color: var(--blueprint);
+}
+
+.plate-vertical-tag--construccion {
+    color: var(--vermilion);
+}
+
+.plate-media {
+    position: relative;
+    overflow: hidden;
+    border-right: 1px solid var(--rule);
+    background-color: var(--ink);
+    min-height: 290px;
+}
+
+.plate-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: saturate(0.85) contrast(1.03);
+    transition: transform 600ms var(--ease-mech), filter 380ms var(--ease-mech);
+}
+
+.plate-row:hover .plate-media img {
+    transform: scale(1.035);
+    filter: saturate(1.04) contrast(1.05);
+}
+
+.plate-code-stamp {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    padding: 7px 12px;
+    background-color: var(--ink);
+    color: var(--paper-bright);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+}
+
+.plate-content {
+    padding: clamp(24px, 3vw, 40px);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.plate-meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-muted);
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--rule-subtle);
+}
+
+.plate-title {
+    margin: 0;
+    font-size: clamp(1.3rem, 2.1vw, 1.75rem);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+}
+
+.plate-summary {
+    margin: 12px 0 0;
+    font-size: 0.94rem;
+    line-height: 1.6;
+    color: var(--ink-soft);
+}
+
+.plate-specs-inline {
+    margin-top: 18px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    font-family: var(--font-mono);
+    font-size: 0.73rem;
+    color: var(--ink-muted);
+}
+
+.plate-specs-inline span::before {
+    content: '/ ';
+    color: var(--vermilion);
+}
+
+.plate-specs-inline--software span::before {
+    color: var(--blueprint);
+}
+
+.plate-footer {
+    padding-top: 18px;
+    border-top: 1px solid var(--rule-subtle);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.plate-kpi {
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--ink);
+}
+
+.plate-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: none;
+    border: none;
+    padding: 0;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+}
+
+.plate-row:hover .plate-cta {
+    color: var(--vermilion);
+}
+
+/* VISTA B: Registro Técnico (Tabla Suiza Interactiva con Vista Previa) */
+.ledger-wrap {
+    display: none;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
+}
+
+.ledger-wrap.is-active {
+    display: grid;
+}
+
+.monograph-list.is-hidden {
+    display: none;
+}
+
+.ledger-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.ledger-table thead th {
+    text-align: left;
+    padding: 14px 20px;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    border-bottom: 1px solid var(--rule);
+    background-color: var(--paper-deep);
+}
+
+.ledger-row {
+    border-bottom: 1px solid var(--rule-subtle);
+    cursor: pointer;
+    transition: background-color 140ms, color 140ms;
+}
+
+.ledger-row:hover,
+.ledger-row.is-previewed {
+    background-color: var(--ink);
+    color: var(--paper-bright);
+}
+
+.ledger-row td {
+    padding: 18px 20px;
+    font-size: 0.9rem;
+    vertical-align: middle;
+}
+
+.ledger-row td.col-code {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    white-space: nowrap;
+}
+
+.ledger-row td.col-title {
+    font-weight: 600;
+    letter-spacing: -0.015em;
+}
+
+.ledger-row td.col-div {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.ledger-div-dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    margin-right: 7px;
+    vertical-align: middle;
+}
+
+.ledger-div-dot--software {
+    background-color: var(--blueprint);
+}
+
+.ledger-div-dot--construccion {
+    background-color: var(--vermilion);
+}
+
+.ledger-preview-pane {
+    border-left: 1px solid var(--rule);
+    background-color: var(--paper-bright);
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 18px;
+}
+
+.ledger-preview-img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    border: 1px solid var(--rule);
+}
+
+.ledger-preview-title {
+    margin: 12px 0 6px;
+    font-size: 1.18rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.ledger-preview-desc {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--ink-soft);
+}
+
+/* ==========================================================================
+   SECCIÓN 03 — DÍPTICO CONCRETO VS. CÓDIGO (SIN 2 TARJETAS GENÉRICAS)
+   ========================================================================== */
+.diptych {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    position: relative;
+}
+
+.diptych-side {
+    padding: clamp(44px, 6vw, 84px) clamp(24px, 4vw, 56px);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 32px;
+}
+
+.diptych-side--civil {
+    background-color: var(--paper-bright);
+    color: var(--ink);
+    border-right: 1px solid var(--rule);
+}
+
+.diptych-side--software {
+    background-color: var(--ink);
+    color: var(--paper-bright);
+}
+
+.diptych-tag {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    display: flex;
+    justify-content: space-between;
+    padding-bottom: 14px;
+    border-bottom: 1px solid currentColor;
+}
+
+.diptych-side--civil .diptych-tag strong {
+    color: var(--vermilion);
+}
+
+.diptych-side--software .diptych-tag strong {
+    color: var(--blueprint-light);
+}
+
+.diptych-heading {
+    margin: 22px 0 0;
+    font-size: clamp(1.9rem, 3.4vw, 3rem);
+    font-weight: 700;
+    line-height: 1.04;
+    letter-spacing: -0.04em;
+}
+
+.diptych-lead {
+    margin: 16px 0 0;
+    font-size: 0.98rem;
+    line-height: 1.62;
+    opacity: 0.86;
+    max-width: 48ch;
+}
+
+/* Esquema SVG técnico minimalista */
+.schematic-box {
+    margin-top: 26px;
+    padding: 18px 0;
+    border-top: 1px solid var(--rule-subtle);
+    border-bottom: 1px solid var(--rule-subtle);
+}
+
+.diptych-side--software .schematic-box {
+    border-color: var(--rule-dark);
+}
+
+.diptych-list {
+    list-style: none;
+    margin: 26px 0 0;
+    padding: 0;
+    display: grid;
+    gap: 14px;
+}
+
+.diptych-list li {
+    display: grid;
+    grid-template-columns: 36px 1fr;
+    gap: 10px;
+    font-size: 0.92rem;
+    line-height: 1.5;
+}
+
+.diptych-list .idx {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    opacity: 0.65;
+    padding-top: 2px;
+}
+
+/* Banda de convergencia */
+.convergence-bar {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 28px;
+    padding: 24px clamp(20px, 3.5vw, 48px);
+    background-color: var(--vermilion);
+    color: #FFFFFF;
+    border-top: 1px solid var(--rule);
+}
+
+.convergence-code {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 6px 10px;
+    border: 1px solid rgba(255, 255, 255, 0.55);
+}
+
+.convergence-text {
+    margin: 0;
+    font-size: 0.98rem;
+    line-height: 1.5;
+}
+
+.convergence-text strong {
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+}
+
+/* ==========================================================================
+   SECCIÓN 04 — SELECTOR INTERACTIVO DE CONTRATACIÓN PÚBLICA
+   ========================================================================== */
+.tender-matrix {
+    display: grid;
+    grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+    border-top: 1px solid var(--rule);
+}
+
+.tender-selector {
+    border-right: 1px solid var(--rule);
+    display: flex;
+    flex-direction: column;
+}
+
+.tender-opt {
+    text-align: left;
+    padding: 24px clamp(20px, 3vw, 36px);
+    background-color: var(--paper);
+    border: none;
+    border-bottom: 1px solid var(--rule);
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    transition: background-color 180ms var(--ease-mech), color 180ms var(--ease-mech);
+}
+
+.tender-opt:last-child {
+    border-bottom: none;
+    flex: 1;
+}
+
+.tender-opt:hover {
+    background-color: var(--paper-deep);
+}
+
+.tender-opt.is-active {
+    background-color: var(--ink);
+    color: var(--paper-bright);
+}
+
+.tender-opt-num {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    color: var(--vermilion);
+    margin-bottom: 4px;
+}
+
+.tender-opt-title {
+    display: block;
+    font-size: 1.12rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.tender-opt-arrow {
+    font-family: var(--font-mono);
+    font-size: 1.1rem;
+    opacity: 0.5;
+}
+
+.tender-opt.is-active .tender-opt-arrow {
+    opacity: 1;
+    color: var(--vermilion);
+}
+
+.tender-sheet {
+    padding: clamp(28px, 4vw, 52px);
+    background-color: var(--paper-bright);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 28px;
+}
+
+.tender-sheet-kicker {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--blueprint);
+}
+
+.tender-sheet-title {
+    margin: 10px 0 0;
+    font-size: clamp(1.5rem, 2.6vw, 2.2rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.12;
+}
+
+.tender-sheet-desc {
+    margin: 14px 0 0;
+    font-size: 0.98rem;
+    line-height: 1.62;
+    color: var(--ink-soft);
+    max-width: 60ch;
+}
+
+.tender-spec-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-top: 1px solid var(--rule);
+    border-left: 1px solid var(--rule);
+}
+
+.tender-spec-cell {
+    padding: 18px 20px;
+    border-right: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    background-color: var(--paper);
+}
+
+.tender-spec-label {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.69rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-muted);
+}
+
+.tender-spec-value {
+    display: block;
+    margin-top: 6px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    line-height: 1.45;
+}
+
+/* ==========================================================================
+   SECCIÓN 05 — REGLA GRADUADA DE EJECUCIÓN (PROTOCOLO CALIBRADO)
+   ========================================================================== */
+.ruler-section {
+    background-color: var(--paper);
+}
+
+.calibrated-ruler {
+    height: 26px;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    background-color: var(--paper-bright);
+    background-image:
+        repeating-linear-gradient(to right,
+            var(--rule) 0px,
+            var(--rule) 1px,
+            transparent 1px,
+            transparent 16px),
+        repeating-linear-gradient(to right,
+            var(--vermilion) 0px,
+            var(--vermilion) 1.5px,
+            transparent 1.5px,
+            transparent 80px);
+    background-size: 100% 9px, 100% 18px;
+    background-position: left bottom, left bottom;
+    background-repeat: no-repeat;
+}
+
+.protocol-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.protocol-col {
+    padding: clamp(26px, 3.2vw, 40px) clamp(20px, 2.5vw, 32px);
+    border-right: 1px solid var(--rule);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.protocol-col:last-child {
+    border-right: none;
+}
+
+.protocol-mark {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--ink-muted);
+}
+
+.protocol-mark strong {
+    color: var(--vermilion);
+}
+
+.protocol-col h3 {
+    margin: 6px 0 0;
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.2;
+}
+
+.protocol-col p {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: var(--ink-soft);
+}
+
+/* ==========================================================================
+   SECCIÓN 06 — MESA DE LICITACIONES Y CONTACTO (ESTILO PLANO TÉCNICO)
+   ========================================================================== */
+.contact-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+}
+
+.contact-info-col {
+    padding: clamp(44px, 6vw, 80px) clamp(20px, 3.5vw, 48px);
+    border-right: 1px solid var(--rule);
+    background-color: var(--paper-deep);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 36px;
+}
+
+.contact-meta-list {
+    display: grid;
+    border-top: 1px solid var(--rule);
+}
+
+.contact-meta-item {
+    padding: 18px 0;
+    border-bottom: 1px solid var(--rule);
+}
+
+.contact-meta-item span {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-muted);
+}
+
+.contact-meta-item strong {
+    display: block;
+    margin-top: 5px;
+    font-size: 1.05rem;
+    font-weight: 700;
+}
+
+.contact-form-col {
+    padding: clamp(44px, 6vw, 80px) clamp(20px, 4vw, 56px);
+    background-color: var(--paper-bright);
+}
+
+.arch-form {
+    display: grid;
+    gap: 28px;
+}
+
+.arch-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+}
+
+.arch-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.arch-label {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-muted);
+}
+
+.arch-input,
+.arch-textarea {
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--rule);
+    padding: 10px 0;
+    font-size: 1rem;
+    color: var(--ink);
+    border-radius: 0;
+    transition: border-color 180ms;
+}
+
+.arch-input:focus,
+.arch-textarea:focus {
+    outline: none;
+    border-bottom: 2px solid var(--vermilion);
+}
+
+.arch-textarea {
+    min-height: 96px;
+    resize: vertical;
+}
+
+/* Selector táctil de línea contractual (sin select genérico) */
+.choice-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-top: 1px solid var(--rule);
+    border-left: 1px solid var(--rule);
+}
+
+.choice-btn {
+    padding: 13px 14px;
+    background-color: var(--paper);
+    border: none;
+    border-right: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    text-align: left;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    transition: background-color 150ms, color 150ms;
+}
+
+.choice-btn:hover {
+    background-color: var(--paper-deep);
+}
+
+.choice-btn.is-selected {
+    background-color: var(--ink);
+    color: var(--paper-bright);
+}
+
+.form-error {
+    display: none;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--vermilion);
+}
+
+.form-error.is-visible {
+    display: block;
+}
+
+.form-stamp-receipt {
+    display: none;
+    border: 2px solid var(--ink);
+    padding: 32px;
+    background-color: var(--paper);
+}
+
+.form-stamp-receipt.is-visible {
+    display: block;
+}
+
+.receipt-seal {
+    display: inline-block;
+    padding: 6px 12px;
+    border: 1.5px solid var(--vermilion);
+    color: var(--vermilion);
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.form-stamp-receipt h3 {
+    margin: 18px 0 10px;
+    font-size: 1.55rem;
+    letter-spacing: -0.03em;
+}
+
+/* ==========================================================================
+   CAJÓN LATERAL DE EXPEDIENTE TÉCNICO (SLIDE-OVER DOSSIER)
+   ========================================================================== */
+.dossier-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 220;
+    background-color: rgba(14, 14, 13, 0.62);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 280ms var(--ease-mech);
+}
+
+.dossier-backdrop.is-open {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.dossier-drawer {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: min(760px, 100vw);
+    background-color: var(--paper-bright);
+    border-left: 1px solid var(--rule);
+    transform: translateX(100%);
+    transition: transform 380ms var(--ease-mech);
+    display: flex;
+    flex-direction: column;
+    z-index: 221;
+}
+
+.dossier-backdrop.is-open .dossier-drawer {
+    transform: translateX(0);
+}
+
+.dossier-header {
+    display: flex;
+    align-items: stretch;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--rule);
+    background-color: var(--paper);
+    height: 58px;
+    flex-shrink: 0;
+}
+
+.dossier-header-meta {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 0 24px;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+.dossier-close {
+    padding: 0 22px;
+    background: transparent;
+    border: none;
+    border-left: 1px solid var(--rule);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+}
+
+.dossier-close:hover {
+    background-color: var(--ink);
+    color: var(--paper-bright);
+}
+
+.dossier-body {
+    flex: 1;
+    overflow-y: auto;
+}
+
+.dossier-img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-bottom: 1px solid var(--rule);
+}
+
+.dossier-inner {
+    padding: clamp(24px, 3.5vw, 38px);
+}
+
+.dossier-title {
+    margin: 0;
+    font-size: clamp(1.45rem, 2.5vw, 2rem);
+    font-weight: 700;
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+}
+
+.dossier-ledger {
+    margin-top: 22px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-top: 1px solid var(--rule);
+    border-left: 1px solid var(--rule);
+}
+
+.dossier-ledger-cell {
+    padding: 12px 16px;
+    border-right: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    background-color: var(--paper);
+}
+
+.dossier-ledger-cell span {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.67rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-muted);
+}
+
+.dossier-ledger-cell strong {
+    display: block;
+    margin-top: 4px;
+    font-size: 0.88rem;
+}
+
+.dossier-narrative {
+    margin-top: 26px;
+    display: grid;
+    gap: 20px;
+}
+
+.dossier-narrative h4 {
+    margin: 0 0 6px;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    color: var(--vermilion);
+}
+
+.dossier-narrative p {
+    margin: 0;
+    font-size: 0.94rem;
+    line-height: 1.62;
+    color: var(--ink-soft);
+}
+
+.dossier-deliverables {
+    list-style: none;
+    margin: 10px 0 0;
+    padding: 0;
+    border-top: 1px solid var(--rule-subtle);
+}
+
+.dossier-deliverables li {
+    padding: 10px 0;
+    border-bottom: 1px solid var(--rule-subtle);
+    font-size: 0.9rem;
+    display: flex;
+    gap: 10px;
+}
+
+.dossier-results {
+    margin-top: 26px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-top: 1px solid var(--rule);
+    border-left: 1px solid var(--rule);
+}
+
+.dossier-res-cell {
+    padding: 16px;
+    border-right: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    background-color: var(--ink);
+    color: var(--paper-bright);
+}
+
+.dossier-res-val {
+    font-family: var(--font-mono);
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--vermilion);
+}
+
+.dossier-res-lbl {
+    margin-top: 4px;
+    font-size: 0.78rem;
+    color: rgba(247, 245, 240, 0.78);
+}
+
+.dossier-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 24px;
+    border-top: 1px solid var(--rule);
+    background-color: var(--paper);
+    flex-shrink: 0;
+}
+
+/* ==========================================================================
+   COLOFÓN EDITORIAL (FOOTER SIN PLANTILLA DE 4 COLUMNAS)
+   ========================================================================== */
+.colophon {
+    background-color: var(--ink);
+    color: var(--paper-bright);
+    padding: clamp(44px, 6vw, 76px) clamp(20px, 3.5vw, 48px) 32px;
+}
+
+.colophon-wordmark {
+    font-size: clamp(3.2rem, 11vw, 10rem);
+    font-weight: 700;
+    line-height: 0.88;
+    letter-spacing: -0.055em;
+    text-transform: uppercase;
+    padding-bottom: 32px;
+    border-bottom: 1px solid var(--rule-dark);
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.colophon-wordmark span.sub {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(1.3rem, 3vw, 2.6rem);
+    letter-spacing: -0.02em;
+    text-transform: none;
+    color: var(--vermilion);
+}
+
+.colophon-bar {
+    padding-top: 24px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: rgba(247, 245, 240, 0.65);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+.colophon-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 22px;
+}
+
+.colophon-links a:hover {
+    color: var(--paper-bright);
+}
+
+/* ==========================================================================
+   RESPONSIVE
+   ========================================================================== */
+@media (max-width: 1080px) {
+    .masthead-meta {
+        display: none;
+    }
+
+    .masthead {
+        grid-template-columns: auto 1fr;
+    }
+
+    .masthead-nav {
+        justify-content: flex-end;
+    }
+
+    .protocol-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .protocol-col:nth-child(2) {
+        border-right: none;
+    }
+
+    .protocol-col:nth-child(1),
+    .protocol-col:nth-child(2) {
+        border-bottom: 1px solid var(--rule);
+    }
+
+    .ledger-wrap.is-active {
+        grid-template-columns: 1fr;
+    }
+
+    .ledger-preview-pane {
+        display: none;
+    }
+}
+
+@media (max-width: 860px) {
+    body {
+        padding-right: 0;
+    }
+
+    .gauge-rail {
+        display: none;
+    }
+
+    .masthead {
+        margin-right: 0;
+        padding-right: 0;
+    }
+
+    .masthead-nav {
+        display: none;
+    }
+
+    .mobile-menu-btn {
+        display: inline-flex;
+        justify-self: end;
+    }
+
+    .hero-top,
+    .band-header,
+    .diptych,
+    .tender-matrix,
+    .contact-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-editorial-note {
+        border-left: none;
+        border-top: 1px solid var(--rule);
+        padding-left: 0;
+        padding-top: 20px;
+    }
+
+    .split-aperture {
+        flex-direction: column;
+        height: auto;
+    }
+
+    .aperture-pane {
+        min-height: 250px;
+    }
+
+    .aperture-pane+.aperture-pane {
+        border-left: none;
+        border-top: 1px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .datum-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .datum-cell:nth-child(2) {
+        border-right: none;
+    }
+
+    .datum-cell:nth-child(1),
+    .datum-cell:nth-child(2) {
+        border-bottom: 1px solid var(--rule);
+    }
+
+    .plate-row,
+    .plate-row--reverse {
+        grid-template-columns: 1fr;
+    }
+
+    .plate-rail {
+        flex-direction: row;
+        padding: 12px 20px;
+        border-right: none;
+        border-bottom: 1px solid var(--rule);
+    }
+
+    .plate-vertical-tag {
+        writing-mode: horizontal-tb;
+        transform: none;
+    }
+
+    .plate-media,
+    .plate-row--reverse .plate-media {
+        order: 2;
+        border-left: none;
+        border-right: none;
+        border-bottom: 1px solid var(--rule);
+        min-height: 220px;
+    }
+
+    .plate-content,
+    .plate-row--reverse .plate-content {
+        order: 3;
+    }
+
+    .diptych-side--civil {
+        border-right: none;
+        border-bottom: 1px solid var(--rule);
+    }
+
+    .convergence-bar {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .tender-selector {
+        border-right: none;
+        border-bottom: 1px solid var(--rule);
+    }
+
+    .contact-info-col {
+        border-right: none;
+        border-bottom: 1px solid var(--rule);
+    }
+}
+
+@media (max-width: 600px) {
+
+    .datum-strip,
+    .protocol-grid,
+    .tender-spec-grid,
+    .arch-row,
+    .choice-grid,
+    .dossier-ledger,
+    .dossier-results {
+        grid-template-columns: 1fr;
+    }
+
+    .datum-cell,
+    .protocol-col {
+        border-right: none;
+        border-bottom: 1px solid var(--rule);
+    }
+
+    .datum-cell:last-child,
+    .protocol-col:last-child {
+        border-bottom: none;
+    }
+
+    .view-switcher {
+        width: 100%;
+        border-left: none;
+        border-top: 1px solid var(--rule);
+    }
+
+    .view-btn {
+        flex: 1;
+    }
+
+    .mech-tab {
+        flex: 1 1 auto;
+        padding: 13px 14px;
+    }
+
+    .ledger-table thead th:nth-child(4),
+    .ledger-table tbody td:nth-child(4) {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .aperture-pane,
+    .aperture-img,
+    .plate-media img,
+    .shutter-btn::before,
+    .dossier-drawer {
+        transition: none;
+    }
+}

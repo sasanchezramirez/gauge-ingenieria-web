@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GAUGE INGENIERÍA — Infraestructura Civil y Software de Estado</title>
+    <meta name="description"
+        content="Gauge Ingeniería ejecuta contratos públicos en dos actividades económicas: programación de sistemas estatales e ingeniería civil y construcción de infraestructura." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+    <!-- ======================================================================
+       CALIBRADOR VERNIER LATERAL (INDICADOR DE PRECISIÓN DE SCROLL)
+       ====================================================================== -->
+    <aside class="gauge-rail" aria-hidden="true">
+        <span class="gauge-section-code" id="gauge-section-code">§01</span>
+        <div class="gauge-rail-ticks">
+            <div class="gauge-needle" id="gauge-needle"></div>
+        </div>
+        <span class="gauge-readout" id="gauge-readout">COTA 000.0</span>
+    </aside>
+
+    <!-- ======================================================================
+       MASTHEAD ARQUITECTÓNICO
+       ====================================================================== -->
+    <header class="masthead" id="masthead">
+        <a href="#inicio" class="masthead-brand" aria-label="Gauge Ingeniería — Inicio">
+            <svg class="masthead-mark" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true">
+                <rect x="0.75" y="0.75" width="26.5" height="26.5" stroke="#0E0E0D" stroke-width="1.5" />
+                <line x1="14" y1="3" x2="14" y2="25" stroke="#0E0E0D" stroke-width="1.2" />
+                <line x1="3" y1="14" x2="25" y2="14" stroke="#0E0E0D" stroke-width="1.2" />
+                <line x1="14" y1="14" x2="23" y2="5" stroke="#D9381E" stroke-width="2" />
+                <rect x="12" y="12" width="4" height="4" fill="#0E0E0D" />
+            </svg>
+            <span>GAUGE INGENIERÍA</span>
+        </a>
+
+        <div class="masthead-meta">
+            <span>CONTRATACIÓN PÚBLICA · 02 ACTIVIDADES ECONÓMICAS</span>
+            <span>SOFTWARE + OBRA CIVIL</span>
+        </div>
+
+        <nav class="masthead-nav" aria-label="Índice principal">
+            <a href="#proyectos" class="masthead-link"><span class="num">01</span> Obras</a>
+            <a href="#disciplinas" class="masthead-link"><span class="num">02</span> Disciplinas</a>
+            <a href="#licitacion" class="masthead-link"><span class="num">03</span> Licitación</a>
+            <a href="#protocolo" class="masthead-link"><span class="num">04</span> Control</a>
+            <a href="#contacto" class="masthead-link masthead-cta">Mesa Licitatoria</a>
+        </nav>
+
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-expanded="false"
+            aria-controls="mobile-menu-panel">
+            ÍNDICE [+]
+        </button>
+    </header>
+
+    <nav class="mobile-menu-panel" id="mobile-menu-panel" aria-label="Navegación móvil">
+        <a href="#proyectos"><span>Obras y Proyectos</span><span>01</span></a>
+        <a href="#disciplinas"><span>Disciplinas</span><span>02</span></a>
+        <a href="#licitacion"><span>Contratación Pública</span><span>03</span></a>
+        <a href="#protocolo"><span>Protocolo de Control</span><span>04</span></a>
+        <a href="#contacto"><span>Mesa Licitatoria</span><span>05</span></a>
+    </nav>
+
+    <main id="inicio">
+        <!-- ====================================================================
+         §01 — HERO MONUMENTAL + VISOR DIVIDIDO CINÉTICO
+         ==================================================================== -->
+        <section class="hero" data-section="§01" aria-labelledby="hero-heading">
+            <div class="hero-top">
+                <div>
+                    <div class="hero-kicker">
+                        <strong>EXP. INSTITUCIONAL</strong>
+                        <span>/</span>
+                        <span>EJECUCIÓN DE CONTRATOS PÚBLICOS</span>
+                    </div>
+                    <h1 class="hero-headline" id="hero-heading">
+                        INFRAESTRUCTURA<br />
+                        <span class="amp">y</span> CÓDIGO<br />
+                        DE ESTADO.
+                    </h1>
+                </div>
+
+                <div class="hero-editorial-note">
+                    <p>
+                        <strong>Gauge Ingeniería</strong> opera bajo dos actividades económicas complementarias:
+                        la construcción de <strong>obra civil pública</strong> y la programación de
+                        <strong>software estatal</strong>. Un solo estándar de tolerancia para hormigón, acero y código
+                        fuente.
+                    </p>
+                    <div class="hero-cta-row">
+                        <a href="#proyectos" class="shutter-btn shutter-btn--solid" id="hero-btn-archive">
+                            Abrir Archivo de Obras →
+                        </a>
+                        <a href="#licitacion" class="shutter-btn" id="hero-btn-tender">
+                            Capacidad Licitatoria
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Visor Dividido Interactivo: Civil (Izquierda) / Software (Derecha) -->
+            <div class="split-aperture" role="region" aria-label="Selector rápido de divisiones">
+                <article class="aperture-pane aperture-pane--civil" data-jump-filter="construccion" tabindex="0"
+                    role="button" id="aperture-civil"
+                    aria-label="Explorar proyectos de Construcción e Ingeniería Civil">
+                    <img src="assets/hero-infrastructure.jpg"
+                        alt="Viaducto de concreto postensado e infraestructura vial pública" class="aperture-img" />
+                    <div class="aperture-scrim" aria-hidden="true"></div>
+                    <div class="aperture-top">
+                        <span class="aperture-index">CAMPO A · CONSTRUCCIÓN</span>
+                        <span class="aperture-spec">BIM 4D / POSTENSADO / RAS</span>
+                    </div>
+                    <div class="aperture-bottom">
+                        <div>
+                            <h2 class="aperture-title">Ingeniería Civil &amp; Obra Pública</h2>
+                            <p class="aperture-desc">Puentes vehiculares, acueductos, plantas de tratamiento y
+                                edificaciones institucionales sismorresistentes.</p>
+                        </div>
+                        <span class="aperture-action">Ver 03 Obras →</span>
+                    </div>
+                </article>
+
+                <article class="aperture-pane aperture-pane--software" data-jump-filter="software" tabindex="0"
+                    role="button" id="aperture-software"
+                    aria-label="Explorar proyectos de Programación y Software Público">
+                    <img src="assets/proj-sw-catastro.jpg"
+                        alt="Plataforma GIS de gestión catastral y analítica municipal" class="aperture-img" />
+                    <div class="aperture-scrim" aria-hidden="true"></div>
+                    <div class="aperture-top">
+                        <span class="aperture-index">CAMPO B · PROGRAMACIÓN</span>
+                        <span class="aperture-spec">POSTGIS / API / ISO 27001</span>
+                    </div>
+                    <div class="aperture-bottom">
+                        <div>
+                            <h2 class="aperture-title">Software &amp; Sistemas Públicos</h2>
+                            <p class="aperture-desc">Catastro multipropósito, auditoría de obra pública, gobierno
+                                digital e interoperabilidad documental.</p>
+                        </div>
+                        <span class="aperture-action">Ver 03 Sistemas →</span>
+                    </div>
+                </article>
+            </div>
+
+            <!-- Ledger horizontal de coordenadas institucionales -->
+            <div class="datum-strip">
+                <div class="datum-cell">
+                    <span class="datum-key">ACTIVIDAD ECONÓMICA 01</span>
+                    <span class="datum-val">Programación y Sistemas Informáticos</span>
+                </div>
+                <div class="datum-cell">
+                    <span class="datum-key">ACTIVIDAD ECONÓMICA 02</span>
+                    <span class="datum-val">Ingeniería Civil y Obra Pública</span>
+                </div>
+                <div class="datum-cell">
+                    <span class="datum-key">ENFOQUE CONTRACTUAL</span>
+                    <span class="datum-val">Licitaciones, Consorcios y Estado</span>
+                </div>
+                <div class="datum-cell">
+                    <span class="datum-key">ESTÁNDAR DE ENTREGA</span>
+                    <span class="datum-val mono">100% AUDITABLE · AS-BUILT + GIT</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ====================================================================
+         §02 — ARCHIVO DE PROYECTOS (MONOGRAFÍA + REGISTRO TÉCNICO)
+         ==================================================================== -->
+        <section class="section-band" id="proyectos" data-section="§02" aria-labelledby="projects-heading">
+            <div class="band-header">
+                <div>
+                    <div class="band-index">§ 02 — ARCHIVO TÉCNICO</div>
+                    <h2 class="band-title" id="projects-heading">
+                        OBRAS <span class="serif-italic">y</span> SISTEMAS
+                    </h2>
+                </div>
+                <p class="band-intro">
+                    Seis expedientes representativos que demuestran nuestra doble capacidad operativa en contratos
+                    estatales.
+                    Filtra por actividad económica o cambia a vista de <strong>Registro Técnico</strong> para inspección
+                    rápida.
+                </p>
+            </div>
+
+            <!-- Barra mecánica de filtros y cambio de vista -->
+            <div class="portfolio-controlbar">
+                <div class="filter-strip" role="group" aria-label="Filtrar por disciplina">
+                    <button type="button" class="mech-tab is-active" data-filter="todos" id="filter-all"
+                        aria-pressed="true">
+                        Todos <span class="mech-count">[06]</span>
+                    </button>
+                    <button type="button" class="mech-tab" data-filter="software" id="filter-software"
+                        aria-pressed="false">
+                        Programación y Software <span class="mech-count">[03]</span>
+                    </button>
+                    <button type="button" class="mech-tab" data-filter="construccion" id="filter-construccion"
+                        aria-pressed="false">
+                        Construcción e Ing. Civil <span class="mech-count">[03]</span>
+                    </button>
+                </div>
+
+                <div class="view-switcher" role="group" aria-label="Modo de visualización">
+                    <button type="button" class="view-btn is-active" data-view="monografia" id="view-monografia"
+                        aria-pressed="true">
+                        Monografía
+                    </button>
+                    <button type="button" class="view-btn" data-view="registro" id="view-registro" aria-pressed="false">
+                        Registro Técnico
+                    </button>
+                </div>
+            </div>
+
+            <!-- Vista A: Planchas Monográficas Asimétricas -->
+            <div class="monograph-list" id="monograph-list" aria-live="polite"></div>
+
+            <!-- Vista B: Registro Técnico Suizo con Vista Previa Lateral -->
+            <div class="ledger-wrap" id="ledger-wrap" aria-live="polite">
+                <div>
+                    <table class="ledger-table">
+                        <thead>
+                            <tr>
+                                <th>Expediente</th>
+                                <th>Objeto del Proyecto</th>
+                                <th>Actividad</th>
+                                <th>Entidad</th>
+                                <th>Año</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ledger-tbody"></tbody>
+                    </table>
+                </div>
+                <aside class="ledger-preview-pane" id="ledger-preview-pane">
+                    <div>
+                        <div class="mono" style="font-size: 0.7rem; color: var(--ink-muted); margin-bottom: 10px;"
+                            id="preview-code">
+                            PLANCHA ACTIVA
+                        </div>
+                        <img src="" alt="" class="ledger-preview-img" id="preview-img" />
+                        <h3 class="ledger-preview-title" id="preview-title"></h3>
+                        <p class="ledger-preview-desc" id="preview-desc"></p>
+                    </div>
+                    <button type="button" class="shutter-btn" id="preview-open-btn"
+                        style="width: 100%; justify-content: space-between;">
+                        <span>Abrir Expediente Completo</span>
+                        <span>→</span>
+                    </button>
+                </aside>
+            </div>
+        </section>
+
+        <!-- ====================================================================
+         §03 — DÍPTICO CONCRETO VS. CÓDIGO
+         ==================================================================== -->
+        <section class="section-band" id="disciplinas" data-section="§03" aria-labelledby="disciplines-heading">
+            <h2 class="sr-only" id="disciplines-heading">Dos actividades económicas complementarias</h2>
+            <div class="diptych">
+                <!-- Lado Izquierdo: Alabastro / Concreto (Ingeniería Civil) -->
+                <article class="diptych-side diptych-side--civil">
+                    <div>
+                        <div class="diptych-tag">
+                            <strong>ACTIVIDAD 01 / OBRA FÍSICA</strong>
+                            <span>INGENIERÍA CIVIL</span>
+                        </div>
+                        <h3 class="diptych-heading">
+                            Estructura, agua <span class="serif-italic">y</span> territorio.
+                        </h3>
+                        <p class="diptych-lead">
+                            Ejecutamos contratos de infraestructura pública con control geotécnico, coordinación BIM
+                            y trazabilidad rigurosa de materiales, plazos y seguridad en obra.
+                        </p>
+
+                        <!-- Dibujo técnico SVG de puente/pila -->
+                        <div class="schematic-box" aria-hidden="true">
+                            <svg viewBox="0 0 420 74" width="100%" height="74" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <line x1="0" y1="20" x2="420" y2="20" stroke="#0E0E0D" stroke-width="1.5" />
+                                <line x1="0" y1="28" x2="420" y2="28" stroke="#0E0E0D" stroke-width="1" />
+                                <path d="M90 28 L106 72 M130 28 L114 72" stroke="#0E0E0D" stroke-width="1.4" />
+                                <path d="M290 28 L306 72 M330 28 L314 72" stroke="#0E0E0D" stroke-width="1.4" />
+                                <line x1="110" y1="10" x2="310" y2="10" stroke="#D9381E" stroke-width="1"
+                                    stroke-dasharray="4 3" />
+                                <line x1="110" y1="6" x2="110" y2="14" stroke="#D9381E" stroke-width="1.2" />
+                                <line x1="310" y1="6" x2="310" y2="14" stroke="#D9381E" stroke-width="1.2" />
+                                <text x="176" y="8" fill="#D9381E" font-family="monospace" font-size="9">LUZ L = 140.00
+                                    M</text>
+                            </svg>
+                        </div>
+
+                        <ul class="diptych-list">
+                            <li><span class="idx">C.01</span><span><strong>Puentes y Vialidad:</strong> Estructuras en
+                                    concreto postensado, cimentación profunda, pavimentos y movilidad activa.</span>
+                            </li>
+                            <li><span class="idx">C.02</span><span><strong>Hidráulica y Saneamiento:</strong>
+                                    Acueductos, redes matrices, tanques de almacenamiento y plantas PTAP bajo norma
+                                    RAS.</span></li>
+                            <li><span class="idx">C.03</span><span><strong>Edificación Pública:</strong> Colegios,
+                                    centros de salud, sedes institucionales y reforzamiento sismorresistente.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <button type="button" class="shutter-btn" data-jump-filter="construccion"
+                            id="diptych-btn-civil">
+                            Filtrar Obras Civiles →
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Lado Derecho: Carbón / Código (Software Público) -->
+                <article class="diptych-side diptych-side--software">
+                    <div>
+                        <div class="diptych-tag">
+                            <strong>ACTIVIDAD 02 / SISTEMAS</strong>
+                            <span>PROGRAMACIÓN</span>
+                        </div>
+                        <h3 class="diptych-heading">
+                            Arquitectura, datos <span class="serif-italic">y</span> Estado digital.
+                        </h3>
+                        <p class="diptych-lead">
+                            Diseñamos y programamos software institucional crítico: interoperable, seguro por diseño,
+                            documentado y listo para auditorías públicas y operación continua.
+                        </p>
+
+                        <!-- Esquema SVG de topología de software -->
+                        <div class="schematic-box" aria-hidden="true">
+                            <svg viewBox="0 0 420 74" width="100%" height="74" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <rect x="6" y="16" width="92" height="40" stroke="#EFECE6" stroke-width="1.2" />
+                                <rect x="164" y="16" width="92" height="40" stroke="#4D82E6" stroke-width="1.5" />
+                                <rect x="322" y="16" width="92" height="40" stroke="#EFECE6" stroke-width="1.2" />
+                                <line x1="98" y1="36" x2="164" y2="36" stroke="#4D82E6" stroke-width="1.2" />
+                                <line x1="256" y1="36" x2="322" y2="36" stroke="#4D82E6" stroke-width="1.2" />
+                                <text x="20" y="39" fill="#EFECE6" font-family="monospace" font-size="9">PORTAL /
+                                    GIS</text>
+                                <text x="179" y="39" fill="#4D82E6" font-family="monospace" font-size="9">API
+                                    GATEWAY</text>
+                                <text x="334" y="39" fill="#EFECE6" font-family="monospace" font-size="9">POSTGIS /
+                                    ERP</text>
+                            </svg>
+                        </div>
+
+                        <ul class="diptych-list">
+                            <li><span class="idx">S.01</span><span><strong>Catastro y GIS Municipal:</strong> Visores
+                                    cartográficos PostGIS, liquidación tributaria e integración registral.</span></li>
+                            <li><span class="idx">S.02</span><span><strong>Control de Obra Pública:</strong> Plataformas
+                                    SGO-Cloud, curvas S físico-financieras y apps offline de interventoría.</span></li>
+                            <li><span class="idx">S.03</span><span><strong>Gobierno Digital:</strong> Trámites
+                                    ciudadanos 100% en línea, expedientes con firma electrónica y norma WCAG 2.1
+                                    AA.</span></li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <button type="button" class="shutter-btn shutter-btn--on-dark" data-jump-filter="software"
+                            id="diptych-btn-software">
+                            Filtrar Sistemas de Software →
+                        </button>
+                    </div>
+                </article>
+            </div>
+
+            <!-- Banda de Convergencia Bermellón -->
+            <div class="convergence-bar">
+                <span class="convergence-code">EJE HÍBRIDO</span>
+                <p class="convergence-text">
+                    <strong>Una sola responsabilidad contractual:</strong> ejecutamos obras civiles instrumentadas con
+                    software
+                    SCADA, sensores estructurales y gemelos digitales BIM sin intermediarios entre constructores y
+                    programadores.
+                </p>
+                <a href="#contacto" class="shutter-btn shutter-btn--on-dark" id="convergence-cta">
+                    Cotizar Integración →
+                </a>
+            </div>
+        </section>
+
+        <!-- ====================================================================
+         §04 — MATRIZ INTERACTIVA DE CONTRATACIÓN PÚBLICA
+         ==================================================================== -->
+        <section class="section-band" id="licitacion" data-section="§04" aria-labelledby="tender-heading">
+            <div class="band-header">
+                <div>
+                    <div class="band-index">§ 04 — SOLVENCIA EN CONTRATACIÓN PÚBLICA</div>
+                    <h2 class="band-title" id="tender-heading">
+                        PLIEGO <span class="serif-italic">de</span> CAPACIDAD
+                    </h2>
+                </div>
+                <p class="band-intro">
+                    Selecciona una modalidad contractual para inspeccionar cómo estructuramos el alcance,
+                    la normativa aplicable, los entregables auditables y el esquema de participación.
+                </p>
+            </div>
+
+            <div class="tender-matrix">
+                <div class="tender-selector" role="tablist" aria-label="Modalidades de contratación pública">
+                    <button type="button" class="tender-opt is-active" data-tender="licitacion"
+                        id="tender-tab-licitacion" role="tab" aria-selected="true">
+                        <span>
+                            <span class="tender-opt-num">MODALIDAD 01</span>
+                            <span class="tender-opt-title">Licitación Pública</span>
+                        </span>
+                        <span class="tender-opt-arrow">→</span>
+                    </button>
+
+                    <button type="button" class="tender-opt" data-tender="abreviada" id="tender-tab-abreviada"
+                        role="tab" aria-selected="false">
+                        <span>
+                            <span class="tender-opt-num">MODALIDAD 02</span>
+                            <span class="tender-opt-title">Selección Abreviada y Menor Cuantía</span>
+                        </span>
+                        <span class="tender-opt-arrow">→</span>
+                    </button>
+
+                    <button type="button" class="tender-opt" data-tender="consorcio" id="tender-tab-consorcio"
+                        role="tab" aria-selected="false">
+                        <span>
+                            <span class="tender-opt-num">MODALIDAD 03</span>
+                            <span class="tender-opt-title">Consorcios y Uniones Temporales</span>
+                        </span>
+                        <span class="tender-opt-arrow">→</span>
+                    </button>
+
+                    <button type="button" class="tender-opt" data-tender="hibrido" id="tender-tab-hibrido" role="tab"
+                        aria-selected="false">
+                        <span>
+                            <span class="tender-opt-num">MODALIDAD 04</span>
+                            <span class="tender-opt-title">Contrato Integral Obra + Software</span>
+                        </span>
+                        <span class="tender-opt-arrow">→</span>
+                    </button>
+                </div>
+
+                <div class="tender-sheet" id="tender-sheet" role="tabpanel" aria-live="polite">
+                    <div>
+                        <span class="tender-sheet-kicker" id="tender-kicker"></span>
+                        <h3 class="tender-sheet-title" id="tender-title"></h3>
+                        <p class="tender-sheet-desc" id="tender-desc"></p>
+                    </div>
+
+                    <div class="tender-spec-grid" id="tender-spec-grid"></div>
+
+                    <div>
+                        <a href="#contacto" class="shutter-btn shutter-btn--solid" id="tender-action-btn">
+                            Solicitar Dossier Institucional →
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ====================================================================
+         §05 — REGLA GRADUADA DE CONTROL (PROTOCOLO DE EJECUCIÓN)
+         ==================================================================== -->
+        <section class="section-band ruler-section" id="protocolo" data-section="§05"
+            aria-labelledby="protocol-heading">
+            <div class="band-header">
+                <div>
+                    <div class="band-index">§ 05 — PROTOCOLO DE PRECISIÓN</div>
+                    <h2 class="band-title" id="protocol-heading">
+                        CONTROL <span class="serif-italic">sin</span> DESVIACIÓN
+                    </h2>
+                </div>
+                <p class="band-intro">
+                    Nuestro nombre viene del instrumento de medición: cada contrato público se gobierna bajo
+                    hitos calibrados que protegen presupuesto, cronograma y calidad ante interventoría.
+                </p>
+            </div>
+
+            <div class="calibrated-ruler" aria-hidden="true"></div>
+
+            <div class="protocol-grid">
+                <article class="protocol-col">
+                    <div class="protocol-mark"><strong>00% — 25%</strong><span>FASE I</span></div>
+                    <h3>Estructuración y Línea Base</h3>
+                    <p>Estudios previos, verificación de pliegos, análisis de precios unitarios (APU), matriz de riesgos
+                        y plan de calidad contractual.</p>
+                </article>
+                <article class="protocol-col">
+                    <div class="protocol-mark"><strong>25% — 50%</strong><span>FASE II</span></div>
+                    <h3>Ingeniería de Detalle</h3>
+                    <p>Modelado estructural BIM e hidráulico en obra civil; arquitectura de sistemas, pruebas de
+                        seguridad y contratos OpenAPI en software.</p>
+                </article>
+                <article class="protocol-col">
+                    <div class="protocol-mark"><strong>50% — 85%</strong><span>FASE III</span></div>
+                    <h3>Ejecución Auditable</h3>
+                    <p>Actas parciales georreferenciadas, ensayos certificados y despliegues continuos con visibilidad
+                        en tiempo real para la entidad contratante.</p>
+                </article>
+                <article class="protocol-col">
+                    <div class="protocol-mark"><strong>85% — 100%</strong><span>FASE IV</span></div>
+                    <h3>Comisionamiento y Garantía</h3>
+                    <p>Pruebas de carga, transferencia tecnológica, entrega de planos As-Built y código fuente
+                        documentado con soporte post-contrato.</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- ====================================================================
+         §06 — MESA DE LICITACIONES Y CONTACTO
+         ==================================================================== -->
+        <section class="section-band" id="contacto" data-section="§06" aria-labelledby="contact-heading">
+            <div class="contact-layout">
+                <div class="contact-info-col">
+                    <div>
+                        <div class="band-index">§ 06 — MESA LICITATORIA</div>
+                        <h2 class="band-title" id="contact-heading" style="font-size: clamp(1.9rem, 3.6vw, 3rem);">
+                            RADICAR <span class="serif-italic">una</span> CONSULTA
+                        </h2>
+                        <p class="band-intro" style="margin-top: 16px;">
+                            Recibimos invitaciones a licitar, estudios de mercado, solicitudes de capacidad para
+                            consorcios y requerimientos técnicos en obra civil o software público.
+                        </p>
+                    </div>
+
+                    <div class="contact-meta-list">
+                        <div class="contact-meta-item">
+                            <span>CORREO DE LICITACIONES</span>
+                            <strong>licitaciones@gaugeingenieria.com</strong>
+                        </div>
+                        <div class="contact-meta-item">
+                            <span>ALIANZAS Y CONSORCIOS</span>
+                            <strong>ingenieria@gaugeingenieria.com</strong>
+                        </div>
+                        <div class="contact-meta-item">
+                            <span>TIEMPO DE RESPUESTA</span>
+                            <strong>&lt; 24 HORAS HÁBILES</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-form-col">
+                    <form class="arch-form" id="contact-form" novalidate>
+                        <div class="arch-row">
+                            <div class="arch-field">
+                                <label class="arch-label" for="contact-name">01 / Nombre y Cargo *</label>
+                                <input type="text" id="contact-name" class="arch-input"
+                                    placeholder="Ing. Laura Méndez — Directora Técnica" required />
+                            </div>
+                            <div class="arch-field">
+                                <label class="arch-label" for="contact-org">02 / Entidad u Organización *</label>
+                                <input type="text" id="contact-org" class="arch-input"
+                                    placeholder="Secretaría de Infraestructura / Firma Aliada" required />
+                            </div>
+                        </div>
+
+                        <div class="arch-field">
+                            <label class="arch-label" for="contact-email">03 / Correo Electrónico Institucional
+                                *</label>
+                            <input type="email" id="contact-email" class="arch-input" placeholder="contacto@entidad.gov"
+                                required />
+                        </div>
+
+                        <div class="arch-field">
+                            <span class="arch-label">04 / Línea Contractual de Interés</span>
+                            <div class="choice-grid" role="group" aria-label="Línea contractual">
+                                <button type="button" class="choice-btn is-selected" data-choice="software"
+                                    id="choice-software">Programación y Software</button>
+                                <button type="button" class="choice-btn" data-choice="construccion"
+                                    id="choice-construccion">Construcción e Ing. Civil</button>
+                                <button type="button" class="choice-btn" data-choice="hibrido"
+                                    id="choice-hibrido">Proyecto Híbrido (Obra + SW)</button>
+                                <button type="button" class="choice-btn" data-choice="consorcio"
+                                    id="choice-consorcio">Consorcio / Unión Temporal</button>
+                            </div>
+                            <input type="hidden" id="contact-division" value="software" />
+                        </div>
+
+                        <div class="arch-field">
+                            <label class="arch-label" for="contact-message">05 / Objeto, Plazo o Referencia del Proceso
+                                *</label>
+                            <textarea id="contact-message" class="arch-textarea"
+                                placeholder="Indica brevemente el objeto del contrato, modalidad de contratación o requerimiento técnico..."
+                                required></textarea>
+                        </div>
+
+                        <div class="form-error" id="form-error" role="alert"></div>
+
+                        <div>
+                            <button type="submit" class="shutter-btn shutter-btn--solid" id="contact-submit-btn">
+                                Radicar Solicitud Técnica →
+                            </button>
+                        </div>
+                    </form>
+
+                    <div class="form-stamp-receipt" id="form-confirmation" role="status" aria-live="polite">
+                        <span class="receipt-seal" id="confirmation-code">SELLO · GI-2026-0000</span>
+                        <h3>Solicitud radicada en Mesa Licitatoria</h3>
+                        <p style="margin: 0 0 22px; color: var(--ink-soft);">
+                            Hemos registrado tu requerimiento con prioridad institucional. Un director de la división
+                            correspondiente enviará nuestra documentación y disponibilidad técnica al correo
+                            suministrado.
+                        </p>
+                        <button type="button" class="shutter-btn" id="reset-form-btn">
+                            Radicar Nuevo Requerimiento
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ======================================================================
+       COLOFÓN EDITORIAL
+       ====================================================================== -->
+    <footer class="colophon">
+        <div class="colophon-wordmark">
+            <span>GAUGE</span>
+            <span class="sub">Ingeniería Pública</span>
+        </div>
+        <div class="colophon-bar">
+            <span>© 2026 GAUGE INGENIERÍA · SOFTWARE ESTATAL E INGENIERÍA CIVIL</span>
+            <div class="colophon-links">
+                <a href="#proyectos">Obras</a>
+                <a href="#disciplinas">Disciplinas</a>
+                <a href="#licitacion">Licitación</a>
+                <a href="#contacto">Contacto</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ======================================================================
+       CAJÓN LATERAL DE EXPEDIENTE TÉCNICO (SLIDE-OVER DOSSIER)
+       ====================================================================== -->
+    <div class="dossier-backdrop" id="project-modal" role="dialog" aria-modal="true" aria-hidden="true"
+        aria-labelledby="modal-title">
+        <div class="dossier-drawer">
+            <div class="dossier-header">
+                <div class="dossier-header-meta">
+                    <strong id="modal-code">GI-SW-2025-01</strong>
+                    <span>/</span>
+                    <span id="modal-division-tag">PROGRAMACIÓN Y SOFTWARE</span>
+                </div>
+                <button type="button" class="dossier-close" id="modal-close" aria-label="Cerrar expediente">
+                    CERRAR [ESC]
+                </button>
+            </div>
+
+            <div class="dossier-body">
+                <img src="" alt="" class="dossier-img" id="modal-image" />
+                <div class="dossier-inner">
+                    <h3 class="dossier-title" id="modal-title"></h3>
+
+                    <div class="dossier-ledger">
+                        <div class="dossier-ledger-cell">
+                            <span>Entidad Contratante</span>
+                            <strong id="modal-entity"></strong>
+                        </div>
+                        <div class="dossier-ledger-cell">
+                            <span>Modalidad</span>
+                            <strong id="modal-modality"></strong>
+                        </div>
+                        <div class="dossier-ledger-cell">
+                            <span>Plazo de Ejecución</span>
+                            <strong id="modal-duration"></strong>
+                        </div>
+                        <div class="dossier-ledger-cell">
+                            <span>Ámbito / Ubicación</span>
+                            <strong id="modal-location"></strong>
+                        </div>
+                    </div>
+
+                    <div class="dossier-narrative">
+                        <div>
+                            <h4>01 / Reto Institucional</h4>
+                            <p id="modal-challenge"></p>
+                        </div>
+                        <div>
+                            <h4>02 / Solución Ejecutada</h4>
+                            <p id="modal-solution"></p>
+                        </div>
+                        <div>
+                            <h4>03 / Entregables Auditables</h4>
+                            <ul class="dossier-deliverables" id="modal-deliverables"></ul>
+                        </div>
+                    </div>
+
+                    <div class="dossier-results" id="modal-results"></div>
+                </div>
+            </div>
+
+            <div class="dossier-footer">
+                <div style="display: flex; gap: 8px;">
+                    <button type="button" class="shutter-btn" id="modal-prev" style="padding: 10px 14px;">←
+                        Ant.</button>
+                    <button type="button" class="shutter-btn" id="modal-next" style="padding: 10px 14px;">Sig.
+                        →</button>
+                </div>
+                <button type="button" class="shutter-btn shutter-btn--solid" id="modal-inquire-btn"
+                    style="padding: 10px 16px;">
+                    Solicitar Experiencia Similar →
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
